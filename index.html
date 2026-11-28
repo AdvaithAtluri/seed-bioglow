@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore SEED, a student-designed underwater robot for coral fragment placement, from the FIRST LEGO League BIOGLOW Founders Edition season.">
+<meta name="theme-color" content="#081b21">
+<title>SEED — Coral Restoration Robotics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation" class="wrap">
+<div class="header-brand"><a class="brand" href="#main"><span></span> SEED</a><p class="brand-full-name">Subsea Ecosystem Engineering Data-collector</p></div>
+<div class="links"><a href="#reefs">The challenge</a><a href="#design">Current prototype</a><a href="#system">Final design</a></div>
+</nav></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="title">
+<div class="intro"><p class="eyebrow">FIRST LEGO LEAGUE · BIOGLOW FOUNDERS EDITION</p>
+<h1 id="title">A second chance<br>for <em>coral reefs.</em></h1>
+<p>SEED is an underwater robot designed to help restoration teams recover loose coral fragments and secure them where they can grow. Our tethered prototype is designed to use YOLO and DINOv2 for underwater vision. The final design aims to make SEED fully wireless.</p>
+<a class="button" href="#system">Explore the final design <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="hero-model"><a href="body.webp" aria-label="Open the full-size labeled SEED 3D model"><img src="body.webp" alt="Labeled SEED 3D model showing the camera, scoop, basket, flotation covers, and guarded thrusters" width="1500" height="1000" fetchpriority="high"></a><figcaption>SEED · Labeled 3D model of the current prototype</figcaption></figure>
+</section>
+<section class="reef" id="reefs"><div class="wrap split">
+<div><p class="eyebrow">THE CHALLENGE</p><h2>Reefs are living habitats.</h2><p>Coral reefs provide shelter and food for marine life and help protect coastlines from waves. Warmer water can trigger bleaching, while ocean acidification makes it harder for corals to build their skeletons. Pollution can stress corals. In places where lionfish are invasive, they prey on native reef fish, including fish that help keep algae in check.</p><a class="source" href="https://oceanservice.noaa.gov/facts/reef-resilience.html" target="_blank" rel="noopener">NOAA · Reef resilience ↗</a></div>
+<aside class="stat"><strong>~25%</strong><p>of marine species are estimated to rely on coral reefs.</p><a class="source" href="https://www.aoml.noaa.gov/wp-content/uploads/2025/07/Updated_Coral_Research_Fact_Sheet-5-1.pdf" target="_blank" rel="noopener">NOAA · The value of coral reefs ↗</a></aside>
+</div></section>
+<section class="wrap section" id="design">
+<p class="eyebrow">THE DESIGN</p><h2>Our current prototype</h2>
+<p class="lede">Our current build uses a wired tether to connect a laptop to an ESP32. We tested a thruster on the bench. The prototype’s vision pipeline is designed to run on the laptop. The 3D model shows the body layout, including the scoop, basket, thruster guards, and space for a camera.</p>
+<div class="model-explorer">
+<div class="model-stage">
+<img src="body.webp" alt="Labeled SEED model showing camera probe, scoop, basket, flotation covers and guarded thrusters" width="1500" height="1000" loading="lazy">
+<div class="model-hotspots" hidden>
+<button type="button" data-part="scoop" style="--x:23.5%;--y:68.5%" aria-label="Zoom in on the front scoop" title="Front scoop"></button>
+<button type="button" data-part="basket" style="--x:43.5%;--y:63%" aria-label="Zoom in on the basket" title="Collection basket"></button>
+<button type="button" data-part="thrusters" style="--x:62%;--y:47%" aria-label="Zoom in on the thrusters" title="Thrusters"></button>
+<button type="button" data-part="camera" style="--x:28.3%;--y:57%" aria-label="Zoom in on the camera" title="Camera"></button>
+<button type="button" data-part="flotation" style="--x:57.5%;--y:31%" aria-label="Zoom in on the flotation covers" title="Flotation"></button>
+</div>
+</div>
+<div class="explorer-controls" hidden>
+<h3>Explore the prototype</h3>
+<p>Tap a dot on the model or pick a part below.</p>
+<div class="part-buttons" role="group" aria-label="Model parts">
+<button type="button" data-part="scoop" aria-pressed="false">Scoop</button>
+<button type="button" data-part="basket" aria-pressed="false">Basket</button>
+<button type="button" data-part="thrusters" aria-pressed="false">Thrusters</button>
+<button type="button" data-part="camera" aria-pressed="false">Camera</button>
+<button type="button" data-part="flotation" aria-pressed="false">Flotation</button>
+</div>
+<div class="part-summary" aria-live="polite"><h4>Full model</h4><p>Select a part to see how it fits into SEED.</p></div>
+<button type="button" class="model-reset" aria-disabled="true">Reset view</button>
+</div>
+</div>
+<p class="enclosure-note"><strong>Power and enclosure.</strong> The design uses a rechargeable lithium-ion battery. Double seals, pressure management, and a pump to remove water are planned enclosure features.</p>
+<div class="vision">
+<h3>How the prototype will use AI vision</h3>
+<p class="lede">The underwater camera supplies frames to the laptop. The laptop runs two models so the operator can see where a possible coral fragment is and which reference examples look most like it.</p>
+<div class="steps vision-steps">
+<article><strong>01</strong><h3>Detect with YOLO</h3><p>A YOLO detector trained on labeled underwater coral images would draw a box around each likely fragment and report a detection confidence score.</p></article>
+<article><strong>02</strong><h3>Compare with DINOv2</h3><p>The laptop crops each detection and uses DINOv2 to turn it into a visual embedding, a numerical summary of its appearance. It compares that embedding with embeddings from a labeled coral image library using cosine similarity.</p></article>
+<article><strong>03</strong><h3>Review the closest matches</h3><p>The operator sees the detection and its closest reference examples. Weak matches would be marked uncertain. The operator decides whether to handle the fragment and where it should go.</p></article>
+</div>
+<p>Visual similarity can suggest a coral type. It does not confirm the species or whether a fragment is healthy enough to relocate. The vision pipeline still needs testing under underwater lighting and visibility conditions.</p>
+<p class="source"><a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener">YOLO detection</a> · <a href="https://github.com/facebookresearch/dinov2" target="_blank" rel="noopener">DINOv2 image features</a></p>
+</div>
+</section>
+<section class="system" id="system"><div class="wrap section">
+<p class="eyebrow">PLANNED FINAL DESIGN</p><h2>Wireless control and AI vision</h2>
+<p class="lede">The goal is a fully wireless robot with onboard battery power and no physical tether. The method for sending commands and camera feedback underwater still needs to be tested.</p>
+<div class="steps">
+<article><h3>See underwater</h3><p>A front-facing camera would show the operator the seafloor, the scoop, and the area where the fragment will be placed.</p></article>
+<article><h3>Get AI assistance</h3><p>The final robot would carry over the prototype’s YOLO detection and DINOv2 reference matching. The team also plans to explore AI-assisted navigation.</p></article>
+<article><h3>Approve placement</h3><p>The operator would confirm the fragment and choose a stable site. SEED would then position it so it could be secured with a material such as marine cement.</p></article>
+</div>
+<h3>How the design changed</h3>
+<p class="lede">We started with the idea of dropping coral “seeds” on damaged reefs. We learned that corals are animals and that loose fragments can drift away. That led us to design a robot that carries fragments to a stable site where they can be secured.</p>
+</div></section>
+<section class="wrap section impact"><p class="eyebrow">THE GOAL</p><h2>Support the work of reef restoration teams.</h2><p>SEED explores one step in reef restoration: moving and placing a coral fragment where it can be secured. Rebuilding reef habitat can support marine biodiversity and help preserve the protection reefs provide to coastlines.</p></section>
+<section class="team" aria-labelledby="team-title"><div class="wrap section">
+<p class="eyebrow">THE SEED TEAM</p>
+<h2 id="team-title">Meet the team behind SEED.</h2>
+<ul class="team-names"><li>Advaith</li><li>Andrea</li><li>Chriselle</li><li>Isaac</li><li>Ricky</li><li>Theo</li><li>Yuna</li></ul>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#main"><span></span> SEED</a><div>Subsea Ecosystem Engineering Data-collector<br>FIRST LEGO League · BIOGLOW Founders Edition</div><a href="#main">Back to top ↑</a></div></footer>
+<script src="motion.js" defer></script>
+<script src="model.js" defer></script>
+</body>
+</html>
