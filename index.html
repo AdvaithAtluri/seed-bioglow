@@ -19,13 +19,23 @@
 <section class="hero wrap" aria-labelledby="title">
 <div class="intro"><p class="eyebrow">FIRST LEGO LEAGUE · BIOGLOW FOUNDERS EDITION</p>
 <h1 id="title">A second chance<br>for <em>coral reefs.</em></h1>
-<p>SEED is an underwater robot designed to help restoration teams recover loose coral fragments and secure them where they can grow. Our tethered prototype is designed to use YOLO and DINOv2 for underwater vision. The final design aims to make SEED fully wireless.</p>
+<p>SEED is an underwater robot designed to help restoration teams recover loose coral fragments, secure them to stable rock, and record reef observations for scientists. The tethered prototype is designed to use YOLO and DINOv2 for underwater vision. The final design aims to make SEED fully wireless.</p>
 <a class="button" href="#system">Explore the final design <span aria-hidden="true">↓</span></a>
 </div>
 <figure class="hero-model"><a href="body.webp" aria-label="Open the full-size labeled SEED 3D model"><img src="body.webp" alt="Labeled SEED 3D model showing the camera, scoop, basket, flotation covers, and guarded thrusters" width="1500" height="1000" fetchpriority="high"></a><figcaption>SEED · Labeled 3D model of the current prototype</figcaption></figure>
 </section>
 <section class="reef" id="reefs"><div class="wrap split">
-<div><p class="eyebrow">THE CHALLENGE</p><h2>Reefs are living habitats.</h2><p>Coral reefs provide shelter and food for marine life and help protect coastlines from waves. Warmer water can trigger bleaching, while ocean acidification makes it harder for corals to build their skeletons. Pollution can stress corals. In places where lionfish are invasive, they prey on native reef fish, including fish that help keep algae in check.</p><a class="source" href="https://oceanservice.noaa.gov/facts/reef-resilience.html" target="_blank" rel="noopener">NOAA · Reef resilience ↗</a></div>
+<div>
+<p class="eyebrow">THE CHALLENGE</p><h2>Reefs are living habitats.</h2>
+<p>Reef-building corals are colonies of tiny animals called polyps. They build hard calcium carbonate skeletons that form the reef over time. Many reef-building corals host microscopic algae that supply much of their energy. The reef provides food and shelter for marine life, including parrotfish, and helps protect coastlines by reducing wave energy.</p>
+<dl>
+<dt><strong>Warming and bleaching</strong></dt><dd>When seawater stays too warm, stressed corals can expel their algae. They turn pale and lose an important energy source. Bleached corals can recover if conditions improve, but prolonged stress can kill them.</dd>
+<dt><strong>Ocean acidification</strong></dt><dd>As seawater absorbs more carbon dioxide, its chemistry changes. Less carbonate is available for corals to build and maintain their skeletons.</dd>
+<dt><strong>Pollution</strong></dt><dd>Runoff can carry pesticides, metals, and sediment onto reefs. Sediment can cover coral and reduce the light reaching its algae. Microplastics add another source of stress.</dd>
+<dt><strong>Invasive lionfish</strong></dt><dd>Where lionfish are invasive, they eat native reef fish. Losing fish that graze on algae can make it easier for algae to spread and compete with coral.</dd>
+</dl>
+<a class="source" href="https://www.aoml.noaa.gov/threats-to-coral/" target="_blank" rel="noopener">NOAA · Threats to coral ↗</a>
+</div>
 <aside class="stat"><strong>~25%</strong><p>of marine species are estimated to rely on coral reefs.</p><a class="source" href="https://www.aoml.noaa.gov/wp-content/uploads/2025/07/Updated_Coral_Research_Fact_Sheet-5-1.pdf" target="_blank" rel="noopener">NOAA · The value of coral reefs ↗</a></aside>
 </div></section>
 <section class="wrap section" id="design">
@@ -73,14 +83,25 @@
 <p class="eyebrow">PLANNED FINAL DESIGN</p><h2>Wireless control and AI vision</h2>
 <p class="lede">The goal is a fully wireless robot with onboard battery power and no physical tether. The method for sending commands and camera feedback underwater still needs to be tested.</p>
 <div class="steps">
-<article><h3>See underwater</h3><p>A front-facing camera would show the operator the seafloor, the scoop, and the area where the fragment will be placed.</p></article>
-<article><h3>Get AI assistance</h3><p>The final robot would carry over the prototype’s YOLO detection and DINOv2 reference matching. The team also plans to explore AI-assisted navigation.</p></article>
-<article><h3>Approve placement</h3><p>The operator would confirm the fragment and choose a stable site. SEED would then position it so it could be secured with a material such as marine cement.</p></article>
+<article><h3>Find and recover</h3><p>The front camera would scan the seafloor for loose coral fragments. YOLO would flag likely fragments and DINOv2 would show similar examples. Once the operator approves a fragment, the scoop would guide it into the collection basket.</p></article>
+<article><h3>Choose a stable rock</h3><p>The camera would help the operator inspect an open patch of stable rock near the restoration site. The operator makes the final call before SEED places anything.</p></article>
+<article><h3>Attach with marine cement</h3><p>The planned placement arm would move the fragment from the basket, set its base onto a small bed of marine cement on the selected rock, and hold it steady before releasing it. The cement would anchor the fragment so currents are less likely to move it.</p></article>
 </div>
-<h3>How the design changed</h3>
-<p class="lede">We started with the idea of dropping coral “seeds” on damaged reefs. We learned that corals are animals and that loose fragments can drift away. That led us to design a robot that carries fragments to a stable site where they can be secured.</p>
+<p class="source"><a href="https://www.fisheries.noaa.gov/national/habitat-conservation/restoring-coral-reefs" target="_blank" rel="noopener">NOAA Fisheries · How restoration teams attach coral ↗</a></p>
+<div class="vision" id="reef-data">
+<h3>How SEED would collect reef data</h3>
+<p class="lede">During a survey or placement mission, the underwater camera would capture photos or short clips of the reef. The operator could save observations such as a possible lionfish sighting, pale coral, or the spot where a fragment was placed.</p>
+<p>Each saved observation would pair the image or clip with the time, survey site, and a short note. Scientists could review flagged images, verify what they show, and compare repeat visits to see how a site or a placed fragment changes over time.</p>
+</div>
+<div class="vision">
+<h3>What goes into the final robot</h3>
+<p class="lede">The final design combines an underwater camera, navigation sensors, guarded thrusters, a scoop and collection basket, and a small placement arm. A rechargeable lithium-ion battery would power the robot. Double seals and a plan to remove water if it enters are part of the enclosure design.</p>
+<p>Our team estimates about <strong>$550</strong> for the proposed build. The attachment mechanism and reef observation workflow are planned features.</p>
+</div>
+<div class="vision"><h3>How the design changed</h3>
+<p class="lede">We started with the idea of dropping coral “seeds” on damaged reefs. We learned that corals are animals and that loose fragments can drift away. That led us to design a robot that carries fragments to a stable site where they can be secured.</p></div>
 </div></section>
-<section class="wrap section impact"><p class="eyebrow">THE GOAL</p><h2>Support the work of reef restoration teams.</h2><p>SEED explores one step in reef restoration: moving and placing a coral fragment where it can be secured. Rebuilding reef habitat can support marine biodiversity and help preserve the protection reefs provide to coastlines.</p></section>
+<section class="wrap section impact"><p class="eyebrow">THE GOAL</p><h2>Support the work of reef restoration teams.</h2><p>SEED’s goal is to help restoration teams secure loose fragments and document what happens afterward. Repeat photos could help scientists track growth or spot changes worth investigating, such as bleaching or possible disease. Over time, healthy reefs can support marine biodiversity and help protect coastlines from waves.</p></section>
 <section class="team" aria-labelledby="team-title"><div class="wrap section">
 <p class="eyebrow">THE SEED TEAM</p>
 <h2 id="team-title">Meet the team behind SEED.</h2>
