@@ -110,28 +110,66 @@ header nav{min-height:clamp(76px,9vw,112px)}
 @media(max-width:760px){.model-explorer{grid-template-columns:1fr}.part-summary{min-height:0}}
 
 
-/* Clownfish palette and banding */
-body{background:radial-gradient(ellipse at 77% 6%,#384022 0,transparent 19rem),radial-gradient(ellipse at 78% 12%,#16454d 0,transparent 38rem),var(--night)}
-header{background:#121e21;border-bottom-color:#824526}
-header .brand span,footer .brand span{
-  width:1.65em;height:.85em;transform:none;border-radius:52% 43% 44% 52%;
-  font-size:.37em;border:2px solid #10191c;box-shadow:0 0 0 1px #ffad71;
-  background:linear-gradient(105deg,#ff8c38 0 24%,#1b2020 25% 30%,#fff6e8 31% 45%,#1b2020 46% 51%,#ff8c38 52% 63%,#1b2020 64% 69%,#fff6e8 70% 80%,#1b2020 81% 86%,#ff8c38 87%);
+/* Clownfish identity */
+:root {
+  --clownfish-orange: #ff8238;
+  --clownfish-ivory: #fff5e5;
+  --clownfish-ink: #181b1b;
+  --red: #ffa25f;
 }
-footer .brand span{font-size:.9em}
-.brand-full-name{color:#f0c4a4}
-.hero-model{border-color:#f1c395;box-shadow:0 22px 65px #0008,0 0 38px #ff8c382b}
-.hero-model figcaption{
-  border-top:4px solid #222421;background:#fff1dc;color:#342a23;
-  box-shadow:inset 5px 0 #f27a2e;
+body {
+  background: radial-gradient(ellipse at 78% 9%, #16454d, transparent 36rem), var(--night);
 }
-.button:hover{background:#ffbd83}
-.reading-progress{background:linear-gradient(90deg,#f27a2e 0 48%,#fff2de 48% 58%,#ffab69 58%)}
-.reef,.system,.team{background:linear-gradient(120deg,#272825,#172c32 75%)}
-.team-names li{background:#202a29;border-color:#a96540;color:#fff3e3}
-.vision-steps article{box-shadow:inset 0 3px #fc8036}
-.vision-steps article:nth-child(2){box-shadow:inset 0 3px #fff0d9}
-.vision-steps article:nth-child(3){box-shadow:inset 0 3px #ff9950}
-.model-stage{border-color:#dd9863}
-.model-hotspots button:is(:hover,:focus-visible)::after{background:#fff0d9}
-.model-explorer button:focus-visible{outline-color:#ffbc86}
+header {
+  background: var(--clownfish-ivory);
+  border-bottom: 4px solid var(--clownfish-orange);
+  color: var(--clownfish-ink);
+}
+header .brand span, footer .brand span {
+  flex: none;
+  width: 1.28em;
+  height: .82em;
+  transform: none;
+  border-radius: 0;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2076%22%3E%0A%3Cdefs%3E%3Cpath%20id%3D%22body%22%20d%3D%22M6%2041C6%2025%2025%2013%2047%2013c22%200%2040%2010%2050%2024l1%205c-11%2014-27%2020-50%2020C24%2062%206%2054%206%2041Z%22%2F%3E%3CclipPath%20id%3D%22body-clip%22%3E%3Cuse%20href%3D%22%23body%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20fill%3D%22%23fb7628%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M86%2038c12-7%2019-17%2027-16%205%209%205%2024%200%2033-8%201-16-8-27-12Z%22%2F%3E%0A%3Cpath%20d%3D%22M28%2020C32%209%2042%205%2055%205c8%200%2020%206%2024%2017M40%2057c1%208%209%2014%2021%2013l12-12%22%2F%3E%0A%3Cuse%20href%3D%22%23body%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20clip-path%3D%22url(%23body-clip)%22%20fill%3D%22%23fff8ea%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%223.5%22%3E%0A%3Cpath%20d%3D%22M29%208h13c-6%2019-7%2039%200%2062H26c-7-20-5-43%203-62ZM57%208h13c-2%2011%209%2021%209%2030-1%209-8%2018-7%2030H55c-2-10%207-22%207-30%200-9-10-18-5-30ZM89%2016l13%206v35l-13%209c-4-16-4-33%200-50Z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cuse%20href%3D%22%23body%22%20fill%3D%22none%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%224%22%2F%3E%0A%3Cpath%20d%3D%22M50%2038c9-3%2016%200%2019%204-4%207-12%2010-19%208Z%22%20fill%3D%22%23f45e21%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2216%22%20cy%3D%2236%22%20r%3D%224.3%22%20fill%3D%22%23171b1b%22%2F%3E%3Ccircle%20cx%3D%2214.9%22%20cy%3D%2234.8%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%0A%3Cpath%20d%3D%22M7%2045q4%203%208%201%22%20fill%3D%22none%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+footer .brand span {width: 2.5em; height: 1.6em;}
+.brand-full-name, .links a {color: #383732;}
+.links a:hover {color: #a43605;}
+header a:focus-visible {outline-color: #a43605;}
+.hero h1 em {color: var(--clownfish-orange);}
+.button {
+  background: var(--clownfish-orange);
+  border: 2px solid var(--clownfish-ink);
+  box-shadow: 0 0 0 1px var(--clownfish-ivory);
+}
+.button:hover {background: #ffb177;}
+.hero-model {
+  border: 3px solid var(--clownfish-ink);
+  box-shadow: 0 0 0 1px var(--clownfish-ivory), 0 22px 65px #0008;
+}
+.hero-model figcaption {
+  background: var(--clownfish-orange);
+  color: var(--clownfish-ink);
+  border-top: 3px solid var(--clownfish-ink);
+  font-weight: 700;
+}
+.reading-progress {
+  background: repeating-linear-gradient(105deg,#ff8238 0 22px,#181b1b 22px 24px,#fff5e5 24px 33px,#181b1b 33px 35px);
+}
+.reef {
+  background: #fff5e5;
+  color: #181b1b;
+  border-block: 4px solid #ff8238;
+}
+.reef p, .reef .source {color: #37342e;}
+.reef .eyebrow, .reef .stat strong, .reef .source:hover {color: #a43605;}
+.reef .stat {border-color: #b9a48d;}
+.system, .team {background: linear-gradient(120deg,#243332,#172c32 75%);}
+.team-names li {background: #202a29; border-color: #a96540; color: #fff3e3;}
+.vision-steps article {box-shadow: inset 0 4px var(--clownfish-orange);}
+.vision-steps article:nth-child(2) {box-shadow: inset 0 4px var(--clownfish-ivory);}
+.vision-steps article:nth-child(3) {box-shadow: inset 0 4px var(--clownfish-orange);}
+.model-stage {border-color: #dd9863;}
+.model-hotspots button:is(:hover,:focus-visible)::after {background: var(--clownfish-ivory);}
+.model-explorer button:focus-visible {outline-color: #ffbc86;}
