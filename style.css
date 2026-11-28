@@ -174,10 +174,9 @@ header a:focus-visible {outline-color: var(--red);}
 .model-hotspots button:is(:hover,:focus-visible)::after {background: var(--clownfish-ivory);}
 .model-explorer button:focus-visible {outline-color: #ffbc86;}
 
-/* Dark presentation for the original labeled diagram. */
+/* Model panel framing */
 figure, .model-stage {background: #111e23;}
 .hero-model, .model-stage {border-color: #6e4935; box-shadow: 0 18px 48px #0006;}
-.hero-model img, .model-stage img {filter: invert(1) hue-rotate(180deg) brightness(1.1);}
 .hero-model figcaption {background: #192b31; color: var(--text); border-top: 2px solid var(--clownfish-orange);}
 
 /* Header navigation */
