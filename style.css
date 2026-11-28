@@ -121,9 +121,9 @@ body {
   background: radial-gradient(ellipse at 78% 9%, #16454d, transparent 36rem), var(--night);
 }
 header {
-  background: var(--clownfish-ivory);
+  background: #121f23;
   border-bottom: 4px solid var(--clownfish-orange);
-  color: var(--clownfish-ink);
+  color: var(--text);
 }
 header .brand span, footer .brand span {
   flex: none;
@@ -134,9 +134,9 @@ header .brand span, footer .brand span {
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2076%22%3E%0A%3Cdefs%3E%3Cpath%20id%3D%22body%22%20d%3D%22M6%2041C6%2025%2025%2013%2047%2013c22%200%2040%2010%2050%2024l1%205c-11%2014-27%2020-50%2020C24%2062%206%2054%206%2041Z%22%2F%3E%3CclipPath%20id%3D%22body-clip%22%3E%3Cuse%20href%3D%22%23body%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20fill%3D%22%23fb7628%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M86%2038c12-7%2019-17%2027-16%205%209%205%2024%200%2033-8%201-16-8-27-12Z%22%2F%3E%0A%3Cpath%20d%3D%22M28%2020C32%209%2042%205%2055%205c8%200%2020%206%2024%2017M40%2057c1%208%209%2014%2021%2013l12-12%22%2F%3E%0A%3Cuse%20href%3D%22%23body%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20clip-path%3D%22url(%23body-clip)%22%20fill%3D%22%23fff8ea%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%223.5%22%3E%0A%3Cpath%20d%3D%22M29%208h13c-6%2019-7%2039%200%2062H26c-7-20-5-43%203-62ZM57%208h13c-2%2011%209%2021%209%2030-1%209-8%2018-7%2030H55c-2-10%207-22%207-30%200-9-10-18-5-30ZM89%2016l13%206v35l-13%209c-4-16-4-33%200-50Z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cuse%20href%3D%22%23body%22%20fill%3D%22none%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%224%22%2F%3E%0A%3Cpath%20d%3D%22M50%2038c9-3%2016%200%2019%204-4%207-12%2010-19%208Z%22%20fill%3D%22%23f45e21%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2216%22%20cy%3D%2236%22%20r%3D%224.3%22%20fill%3D%22%23171b1b%22%2F%3E%3Ccircle%20cx%3D%2214.9%22%20cy%3D%2234.8%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%0A%3Cpath%20d%3D%22M7%2045q4%203%208%201%22%20fill%3D%22none%22%20stroke%3D%22%23181b1b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E");
 }
 footer .brand span {width: 2.5em; height: 1.6em;}
-.brand-full-name, .links a {color: #383732;}
-.links a:hover {color: #a43605;}
-header a:focus-visible {outline-color: #a43605;}
+.brand-full-name, .links a {color: var(--muted);}
+.links a:hover {color: var(--red);}
+header a:focus-visible {outline-color: var(--red);}
 .hero h1 em {color: var(--clownfish-orange);}
 .button {
   background: var(--clownfish-orange);
@@ -158,13 +158,13 @@ header a:focus-visible {outline-color: #a43605;}
   background: repeating-linear-gradient(105deg,#ff8238 0 22px,#181b1b 22px 24px,#fff5e5 24px 33px,#181b1b 33px 35px);
 }
 .reef {
-  background: #fff5e5;
-  color: #181b1b;
-  border-block: 4px solid #ff8238;
+  background: linear-gradient(125deg,#193137,#131f24);
+  color: var(--text);
+  border-block: 1px solid var(--line);
 }
-.reef p, .reef .source {color: #37342e;}
-.reef .eyebrow, .reef .stat strong, .reef .source:hover {color: #a43605;}
-.reef .stat {border-color: #b9a48d;}
+.reef p, .reef dd, .reef .source {color: var(--muted);}
+.reef .eyebrow, .reef .stat strong, .reef .source:hover {color: var(--red);}
+.reef .stat {border-color: var(--line);}
 .system, .team {background: linear-gradient(120deg,#243332,#172c32 75%);}
 .team-names li {background: #202a29; border-color: #a96540; color: #fff3e3;}
 .vision-steps article {box-shadow: inset 0 4px var(--clownfish-orange);}
