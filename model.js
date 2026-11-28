@@ -15,6 +15,38 @@ const parts = {
   flotation: ["Flotation covers", "Foam covers are intended to help balance the robot in the water."]
 };
 
+const photographedParts = {
+  "laptop": [
+    "Laptop controller",
+    "The laptop runs the Python controller used to send commands during bench testing."
+  ],
+  "tether": [
+    "USB tether",
+    "The blue USB cable is the wired link from the laptop to the ESP32."
+  ],
+  "electronics": [
+    "ESP32 and motor electronics",
+    "The ESP32 receives commands from the laptop. The electronics beside it connect to the motors."
+  ],
+  "power": [
+    "Battery packs",
+    "These rechargeable packs supply power to the bench setup."
+  ],
+  "basket": [
+    "Perforated tray",
+    "The center tray is the area intended to hold a fragment. The holes allow water to pass through."
+  ],
+  "flotation": [
+    "Side housings",
+    "The white side housings are part of the printed body and are designed to accommodate flotation."
+  ],
+  "thrusters": [
+    "Twin thrusters",
+    "Two rear motor-and-propeller assemblies provide thrust. These are the assemblies visible on the bench build."
+  ]
+};
+const showsPhoto = stage.querySelector("img").src.startsWith("data:");
+
 function showPart(part) {
   const marker = hotspots.querySelector(`[data-part="${part}"]`);
   if (marker) {
@@ -22,7 +54,7 @@ function showPart(part) {
     stage.style.setProperty("--zoom-y", marker.style.getPropertyValue("--y"));
   }
 
-  const [name, detail] = part ? parts[part] : ["Full model", "Select a part to see how it fits into SEED."];
+  const [name, detail] = part ? (showsPhoto ? photographedParts : parts)[part] : [showsPhoto ? "Full prototype" : "Full model", "Select a part to see how it fits into SEED."];
   title.textContent = name;
   description.textContent = detail;
   stage.classList.toggle("is-zoomed", Boolean(part));
