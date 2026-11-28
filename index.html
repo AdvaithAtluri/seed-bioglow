@@ -95,12 +95,14 @@
 <h3>How the prototype will use AI vision</h3>
 <p class="lede">The underwater camera supplies frames to the laptop. The laptop runs two models so the operator can see where a possible coral fragment is and which reference examples look most like it.</p>
 <div class="steps vision-steps">
-<article><strong>01</strong><h3>Detect with YOLO</h3><p>A YOLO detector trained on labeled underwater coral images would draw a box around each likely fragment and report a detection confidence score.</p></article>
+<article><strong>01</strong><h3>Detect with YOLO</h3><p>Our YOLO model was trained using Coralscapes. It is designed to draw boxes around likely coral fragments and report a detection confidence score.</p></article>
 <article><strong>02</strong><h3>Compare with DINOv2</h3><p>The laptop crops each detection and uses DINOv2 to turn it into a visual embedding, a numerical summary of its appearance. It compares that embedding with embeddings from a labeled coral image library using cosine similarity.</p></article>
 <article><strong>03</strong><h3>Review the closest matches</h3><p>The operator sees the detection and its closest reference examples. Weak matches would be marked uncertain. The operator decides whether to handle the fragment and where it should go.</p></article>
 </div>
 <p>Visual similarity can suggest a coral type. It does not confirm the species or whether a fragment is healthy enough to relocate. The vision pipeline still needs testing under underwater lighting and visibility conditions.</p>
-<p class="source"><a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener">YOLO detection</a> · <a href="https://github.com/facebookresearch/dinov2" target="_blank" rel="noopener">DINOv2 image features</a></p>
+<h4>Training dataset · Coralscapes</h4>
+<p>The published dataset contains <strong>2,075 underwater images</strong> from <strong>35 dive sites across five Red Sea countries</strong>. Each image is 1,024 × 2,048 pixels. Experts annotated about <strong>174,000 segmentation regions</strong> across <strong>39 seafloor categories</strong>, including coral and other reef surfaces. These are figures for the full dataset.</p>
+<p class="source"><a href="https://zenodo.org/records/15061505" target="_blank" rel="noopener">Coralscapes dataset ↗</a> · <a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener">YOLO detection</a> · <a href="https://github.com/facebookresearch/dinov2" target="_blank" rel="noopener">DINOv2 image features</a></p>
 </div>
 </section>
 <section class="system" id="system"><div class="wrap section">
