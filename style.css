@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--night:#081b21;--panel:#102b32;--text:#f6f6eb;--muted:#b7cacc;--red:#ffab84;--line:#325058}
+:root{color-scheme:dark;--night:#101c20;--panel:#172a30;--text:#fff6e8;--muted:#d1dadd;--red:#ff9950;--line:#41545a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
@@ -108,3 +108,30 @@ header nav{min-height:clamp(76px,9vw,112px)}
 .part-summary p{margin:0}
 .enclosure-note{margin-top:1.35rem}
 @media(max-width:760px){.model-explorer{grid-template-columns:1fr}.part-summary{min-height:0}}
+
+
+/* Clownfish palette and banding */
+body{background:radial-gradient(ellipse at 77% 6%,#384022 0,transparent 19rem),radial-gradient(ellipse at 78% 12%,#16454d 0,transparent 38rem),var(--night)}
+header{background:#121e21;border-bottom-color:#824526}
+header .brand span,footer .brand span{
+  width:1.65em;height:.85em;transform:none;border-radius:52% 43% 44% 52%;
+  font-size:.37em;border:2px solid #10191c;box-shadow:0 0 0 1px #ffad71;
+  background:linear-gradient(105deg,#ff8c38 0 24%,#1b2020 25% 30%,#fff6e8 31% 45%,#1b2020 46% 51%,#ff8c38 52% 63%,#1b2020 64% 69%,#fff6e8 70% 80%,#1b2020 81% 86%,#ff8c38 87%);
+}
+footer .brand span{font-size:.9em}
+.brand-full-name{color:#f0c4a4}
+.hero-model{border-color:#f1c395;box-shadow:0 22px 65px #0008,0 0 38px #ff8c382b}
+.hero-model figcaption{
+  border-top:4px solid #222421;background:#fff1dc;color:#342a23;
+  box-shadow:inset 5px 0 #f27a2e;
+}
+.button:hover{background:#ffbd83}
+.reading-progress{background:linear-gradient(90deg,#f27a2e 0 48%,#fff2de 48% 58%,#ffab69 58%)}
+.reef,.system,.team{background:linear-gradient(120deg,#272825,#172c32 75%)}
+.team-names li{background:#202a29;border-color:#a96540;color:#fff3e3}
+.vision-steps article{box-shadow:inset 0 3px #fc8036}
+.vision-steps article:nth-child(2){box-shadow:inset 0 3px #fff0d9}
+.vision-steps article:nth-child(3){box-shadow:inset 0 3px #ff9950}
+.model-stage{border-color:#dd9863}
+.model-hotspots button:is(:hover,:focus-visible)::after{background:#fff0d9}
+.model-explorer button:focus-visible{outline-color:#ffbc86}
