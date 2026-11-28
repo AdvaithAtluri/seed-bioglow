@@ -103,6 +103,40 @@
 <h4>Training dataset · Coralscapes</h4>
 <p>The published dataset contains <strong>2,075 underwater images</strong> from <strong>35 dive sites across five Red Sea countries</strong>. Each image is 1,024 × 2,048 pixels. Experts annotated about <strong>174,000 segmentation regions</strong> across <strong>39 seafloor categories</strong>, including coral and other reef surfaces. These are figures for the full dataset.</p>
 <p class="source"><a href="https://zenodo.org/records/15061505" target="_blank" rel="noopener">Coralscapes dataset ↗</a> · <a href="https://docs.ultralytics.com/tasks/detect/" target="_blank" rel="noopener">YOLO detection</a> · <a href="https://github.com/facebookresearch/dinov2" target="_blank" rel="noopener">DINOv2 image features</a></p>
+<section class="vision-demo" id="vision-demo" aria-labelledby="vision-demo-title">
+<style>
+.vision-demo{margin-top:2rem;padding:clamp(1rem,4vw,2rem);background:#102529;border:1px solid var(--line);border-radius:12px}
+.vision-demo fieldset{margin:0;padding:0;border:0;min-inline-size:0}
+.vision-demo legend{margin-bottom:.6rem;font-weight:700}
+.vision-demo input{position:absolute;opacity:0;width:1px;height:1px}
+.vision-demo label{display:inline-block;margin:0 .35rem .55rem 0;padding:.35rem .55rem;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#vision-frame:checked + label,#vision-detect:checked + label,#vision-compare:checked + label,#vision-review:checked + label{background:#ff9950;color:#101c20;border-color:#ff9950}
+.vision-demo input:focus-visible+label{outline:2px solid #ffbf92;outline-offset:3px}
+.vision-demo .vision-step,.vision-demo .vision-overlay,.vision-demo .vision-refs{display:none}
+#vision-frame:checked~.vision-output [data-demo-step="frame"],#vision-detect:checked~.vision-output [data-demo-step="detect"],#vision-compare:checked~.vision-output [data-demo-step="compare"],#vision-review:checked~.vision-output [data-demo-step="review"]{display:block}
+#vision-detect:checked~.vision-output .vision-overlay,#vision-compare:checked~.vision-output .vision-overlay,#vision-review:checked~.vision-output .vision-overlay{display:inline}
+#vision-compare:checked~.vision-output .vision-refs{display:grid}
+.vision-scene{display:block;width:min(100%,40rem);height:auto;border-radius:8px;margin:.65rem 0 1rem}
+.vision-refs{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.vision-refs figure{background:#193437;color:var(--text);text-align:center}
+.vision-refs svg{display:block;width:100%;height:75px}
+.vision-refs figcaption{background:#193437;color:var(--muted);border:0;padding:.4rem;font-size:.8rem}
+</style>
+<h3 id="vision-demo-title">Try SEED’s AI vision</h3>
+<p>Illustrated walkthrough. The graphics are examples of what the prototype would display during a run.</p>
+<fieldset><legend>Choose a pipeline step</legend>
+<input type="radio" name="vision-demo-step" id="vision-frame" checked><label for="vision-frame">1. Camera frame</label>
+<input type="radio" name="vision-demo-step" id="vision-detect"><label for="vision-detect">2. YOLO detection</label>
+<input type="radio" name="vision-demo-step" id="vision-compare"><label for="vision-compare">3. DINOv2 comparison</label>
+<input type="radio" name="vision-demo-step" id="vision-review"><label for="vision-review">4. Operator review</label>
+<div class="vision-output">
+<svg class="vision-scene" viewBox="0 0 420 190" role="img" aria-label="Illustrated reef scene with three coral fragments"><rect width="420" height="190" fill="#133437"/><path d="M0 151Q105 130 209 150T420 148V190H0Z" fill="#29484a"/><g style="color:#ff9950"><g transform="translate(210 104)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M0 34V3m0 14L-18 2v-14M0 10l16-13 2-15"/></g></g><g style="color:#e7ccb0"><g transform="translate(88 115)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M0 34V9m0 10L-21 9m21 4L19 3m-19 8V-12"/></g></g><g style="color:#cfa099"><g transform="translate(327 113)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M0 34V1m0 19L-13 4l-13-1M0 11l12-11 10-1"/></g></g><g class="vision-overlay"><rect x="178" y="72" width="64" height="73" rx="3" fill="none" stroke="#fff0d0" stroke-width="3"/><text x="178" y="60" fill="#fff0d0" font-size="15">Candidate fragment</text></g></svg>
+<div class="vision-step" data-demo-step="frame"><h4>Camera frame</h4><p>The camera sends a frame to the laptop. The illustration shows three possible fragments in one view.</p></div>
+<div class="vision-step" data-demo-step="detect"><h4>YOLO detection</h4><p>YOLO would locate a candidate fragment and return a bounding box. The laptop crops the boxed area for the next step.</p></div>
+<div class="vision-step" data-demo-step="compare"><h4>DINOv2 comparison</h4><p>DINOv2 would encode the crop and each reference image. The laptop would rank the references by cosine similarity. These drawings show the comparison layout.</p></div>
+<div class="vision-step" data-demo-step="review"><h4>Operator review</h4><p>The operator reviews the suggested match and decides whether to collect the fragment. The suggestion alone cannot verify the species or health.</p></div>
+<div class="vision-refs" aria-label="Illustrative reference shapes"><figure><svg viewBox="0 0 86 86" aria-hidden="true" style="color:#ff9950"><g transform="translate(43 39)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M0 34V3m0 14L-18 2v-14M0 10l16-13 2-15"/></g></svg><figcaption>Branching reference</figcaption></figure><figure><svg viewBox="0 0 86 86" aria-hidden="true" style="color:#ff9950"><g transform="translate(43 39)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M0 34V9m0 10L-21 9m21 4L19 3m-19 8V-12"/></g></svg><figcaption>Fan-shaped reference</figcaption></figure><figure><svg viewBox="0 0 86 86" aria-hidden="true" style="color:#ff9950"><g transform="translate(43 39)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M0 34V1m0 19L-13 4l-13-1M0 11l12-11 10-1"/></g></svg><figcaption>Spreading reference</figcaption></figure></div>
+</div></fieldset></section>
 </div>
 </section>
 <section class="system" id="system"><div class="wrap section">
